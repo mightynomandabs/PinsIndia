@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pins Fashion App Design System - Modern, Pinterest-inspired aesthetic
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 330 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 330 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 330 15% 15%;
+
+    --primary: 355 65% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 355 75% 60%;
+
+    --secondary: 355 20% 92%;
+    --secondary-foreground: 355 25% 25%;
+
+    --muted: 355 10% 95%;
+    --muted-foreground: 355 8% 45%;
+
+    --accent: 10 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 120 60% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 355 15% 90%;
+    --input: 355 15% 94%;
+    --ring: 355 65% 45%;
+
+    /* Pins App Specific Colors - Based on Logo */
+    --pins-burgundy: 355 65% 45%;
+    --pins-red: 10 70% 55%;  
+    --pins-dark: 0 0% 15%;
+    --pins-light: 355 25% 95%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--pins-burgundy)), hsl(var(--pins-red)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--pins-burgundy)), hsl(var(--pins-red)));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.9), hsl(355 25% 98%));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(340 20% 80% / 0.15);
+    --shadow-card: 0 8px 30px hsl(340 20% 70% / 0.12);
+    --shadow-floating: 0 12px 40px hsl(340 30% 60% / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    /* Scrollbar hiding */
+    --scrollbar-hide: -ms-overflow-style: none;  /* IE and Edge */
+    --scrollbar-hide: scrollbar-width: none;  /* Firefox */
+    --scrollbar-hide: -webkit-scrollbar { display: none; }  /* Chrome, Safari and Opera */
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 355 65% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    /* Pins App Specific Colors - Dark Mode */
+    --pins-burgundy: 355 65% 45%;
+    --pins-red: 10 70% 55%;  
+    --pins-dark: 0 0% 15%;
+    --pins-light: 355 25% 95%;
+    
+    /* Gradients - Dark Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--pins-burgundy)), hsl(var(--pins-red)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--pins-burgundy)), hsl(var(--pins-red)));
+    --gradient-card: linear-gradient(145deg, hsl(222.2 84% 4.9% / 0.9), hsl(217.2 32.6% 17.5%));
+    
+    /* Shadows - Dark Mode */
+    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 8px 30px hsl(0 0% 0% / 0.25);
+    --shadow-floating: 0 12px 40px hsl(0 0% 0% / 0.35);
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
